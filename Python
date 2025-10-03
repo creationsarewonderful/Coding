@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprende a Programar en Python</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="logo">
+            <img src="images/logo.png" alt="Logo">
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#home">Inicio</a></li>
+                <li><a href="#intro">Introducción a Python</a></li>
+                <li><a href="#resources">Recursos</a></li>
+                <li><a href="#projects">Proyectos</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+    <main>
+        <section id="home">
+            <h1>Bienvenido a Aprende a Programar en Python</h1>
+            <p>Tu guía definitiva para comenzar a programar en Python.</p>
+        </section>
+        <section id="intro">
+            <h2>Introducción a Python</h2>
+            <p>Python es un lenguaje de programación versátil y fácil de aprender, ideal para principiantes. Es ampliamente utilizado en desarrollo web, ciencia de datos, inteligencia artificial, y más.</p>
+            <h3>¿Por qué aprender Python?</h3>
+            <ul>
+                <li>Fácil de leer y escribir</li>
+                <li>Gran comunidad y soporte</li>
+                <li>Amplia biblioteca de módulos y paquetes</li>
+                <li>Utilizado en diversas industrias</li>
+            </ul>
+        </section>
+        <section id="resources">
+            <h2>Recursos para Aprender Python</h2>
+            <ul>
+                <li><a href="https://www.python.org/about/gettingstarted/" target="_blank">Python Official Documentation</a></li>
+                <li><a href="https://www.codecademy.com/learn/learn-python-3" target="_blank">Codecademy</a></li>
+                <li><a href="https://www.coursera.org/learn/python" target="_blank">Coursera</a></li>
+                <li><a href="https://www.udemy.com/course/complete-python-bootcamp/" target="_blank">Udemy</a></li>
+            </ul>
+        </section>
+        <section id="projects">
+            <h2>Proyectos Prácticos en Python</h2>
+            <div class="project">
+                <h3>Calculadora Básica</h3>
+                <p>Crea una calculadora básica que realice operaciones aritméticas simples.</p>
+                <pre><code>
+print("Selecciona una operación:")
+print("1. Suma")
+print("2. Resta")
+print("3. Multiplicación")
+print("4. División")
+
+opcion = input("Ingresa el número de la operación: ")
+
+num1 = float(input("Ingresa el primer número: "))
+num2 = float(input("Ingresa el segundo número: "))
+
+if opcion == '1':
+    print(f"El resultado es: {num1 + num2}")
+elif opcion == '2':
+    print(f"El resultado es: {num1 - num2}")
+elif opcion == '3':
+    print(f"El resultado es: {num1 * num2}")
+elif opcion == '4':
+    print(f"El resultado es: {num1 / num2}")
+else:
+    print("Opción no válida")
+                </code></pre>
+            </div>
+            <div class="project">
+                <h3>Lista de Tareas</h3>
+                <p>Desarrolla una aplicación de lista de tareas donde los usuarios puedan agregar, eliminar y marcar tareas como completadas.</p>
+                <pre><code>
+tareas = []
+
+def agregar_tarea(tarea):
+    tareas.append({"tarea": tarea, "completada": False})
+
+def marcar_completada(tarea):
+    for t in tareas:
+        if t["tarea"] == tarea:
+            t["completada"] = True
+
+def eliminar_tarea(tarea):
+    tareas = [t for t in tareas if t["tarea"] != tarea]
+
+def mostrar_tareas():
+    for t in tareas:
+        estado = "Completada" if t["completada"] else "Pendiente"
+        print(f"{t['tarea']} - {estado}")
+
+while True:
+    print("\n1. Agregar tarea")
+    print("2. Marcar como completada")
+    print("3. Eliminar tarea")
+    print("4. Mostrar tareas")
+    print("5. Salir")
+
+    opcion = input("Selecciona una opción: ")
+
+    if opcion == '1':
+        tarea = input("Ingresa la tarea: ")
+        agregar_tarea(tarea)
+    elif opcion == '2':
+        tarea = input("Ingresa la tarea a marcar como completada: ")
+        marcar_completada(tarea)
+    elif opcion == '3':
+        tarea = input("Ingresa la tarea a eliminar: ")
+        eliminar_tarea(tarea)
+    elif opcion == '4':
+        mostrar_tareas()
+    elif opcion == '5':
+        break
+    else:
+        print("Opción no válida")
+                </code></pre>
+            </div>
+        </section>
+        <section id="contact">
+            <h2>Contacto</h2>
+            <p>Si tienes alguna pregunta o sugerencia, no dudes en contactarnos.</p>
+            <form action="#" method="post">
+                <label for="name">Nombre:</label>
+                <input type="text" id="name" name="name" required>
+                <label for="email">Email:</label>
+                <input type="email" id="email" name="email" required>
+                <label for="message">Mensaje:</label>
+                <textarea id="message" name="message" required></textarea>
+                <button type="submit">Enviar</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2025 Aprende a Programar en Python. Todos los derechos reservados.</p>
+    </footer>
+    <script src="js/scripts.js"></script>
+</body>
+</html>
